@@ -1,0 +1,10 @@
+data/
+datasets/
+runs/
+*.pt
+*.onnx
+*.zip
+.env
+__pycache__/
+.ipynb_checkpoints/
+

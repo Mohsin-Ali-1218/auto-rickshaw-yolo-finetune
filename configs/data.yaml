@@ -1,0 +1,11 @@
+# Ultralytics YOLO dataset configuration template.
+# The Colab notebook overwrites path, train, val, and test before training.
+path: PLACEHOLDER_DATASET_ROOT
+train: PLACEHOLDER_TRAIN_IMAGES
+val: PLACEHOLDER_VAL_IMAGES
+test: PLACEHOLDER_TEST_IMAGES
+
+names:
+  0: auto_rickshaw
+  1: other_vehicle
+
