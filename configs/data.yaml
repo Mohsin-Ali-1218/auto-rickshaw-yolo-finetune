@@ -7,5 +7,5 @@ test: PLACEHOLDER_TEST_IMAGES
 
 names:
   0: auto_rickshaw
-  1: other_vehicle
+  1: non_auto_rickshaw
 
