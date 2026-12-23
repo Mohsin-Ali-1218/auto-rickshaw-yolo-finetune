@@ -1,0 +1,4 @@
+class,precision,recall,mAP50,mAP50-95
+all,0.7416,0.6715,0.714,0.3994
+auto_rickshaw,0.8231,0.721,0.7906,0.4375
+non_auto_rickshaw,0.66,0.622,0.6374,0.3613

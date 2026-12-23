@@ -1,0 +1,25 @@
+{
+  "model": "yolo11s.pt",
+  "checkpoint": "/content/drive/MyDrive/auto-rickshaw-yolo-finetune/runs/rickshaw_yolo11s/weights/best.pt",
+  "split": "test",
+  "overall": {
+    "precision": 0.7416,
+    "recall": 0.6715,
+    "mAP50": 0.714,
+    "mAP50-95": 0.3994
+  },
+  "per_class": {
+    "auto_rickshaw": {
+      "precision": 0.8231,
+      "recall": 0.721,
+      "mAP50": 0.7906,
+      "mAP50-95": 0.4375
+    },
+    "non_auto_rickshaw": {
+      "precision": 0.66,
+      "recall": 0.622,
+      "mAP50": 0.6374,
+      "mAP50-95": 0.3613
+    }
+  }
+}

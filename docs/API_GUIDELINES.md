@@ -88,7 +88,7 @@ Every error, including FastAPI validation errors and 404/405, is returned with C
 {
   "model_id": "rickshaw-v1",
   "image": {"width_px": 1280, "height_px": 720},
-  "parameters": {"confidence": 0.25, "iou": 0.45, "classes": ["auto_rickshaw", "other_vehicle"], "max_detections": 100},
+  "parameters": {"confidence": 0.25, "iou": 0.45, "classes": ["auto_rickshaw", "non_auto_rickshaw"], "max_detections": 100},
   "detections": [
     {"class_name": "auto_rickshaw", "confidence": 0.91, "box": {"x1": 412, "y1": 230, "x2": 588, "y2": 401}}
   ],

@@ -22,36 +22,40 @@ Stock COCO-pretrained object detectors have no classes for motorised auto-ricksh
 2. **Polygon-to-box conversion (`scripts/fix_polygon_labels.py`):** Converts polygon annotation lines (6+ coordinates) into enclosing axis-aligned YOLO boxes while keeping 5-value lines and empty background files intact.
 3. **Aspect-preserving resize (`scripts/resize_images.py`):** Scales images so the longest side is at most `1280` px while copying normalized YOLO labels unchanged, and caches the resized copy on Google Drive.
 4. **Deterministic split (`scripts/make_split.py`):** Creates a 70% / 15% / 15% (`train` / `val` / `test`) split with `--seed 42`, logs split counts and test filenames, and warns if consecutive-frame filenames indicate potential near-duplicate leakage across splits.
-5. **Fine-tuning (`notebooks/train_colab.ipynb`):** Trains `yolo11s.pt` for up to 50 epochs (`imgsz=640`, `batch=16`, `patience=15`) on a Colab T4 GPU with checkpoints stored on Google Drive, then evaluates once on the held-out `test` split.
+5. **Fine-tuning (`notebooks/train_colab.ipynb`):** Trains `yolo11s.pt` on a Colab T4 GPU with checkpoints stored on Google Drive, then evaluates once on the held-out `test` split. v1 used `imgsz=640`, `epochs=50`, `batch=16`, `patience=15`; v2 raises the resolution to `imgsz=960`, `epochs=100`, `batch=8`, `patience=30`.
 
 ## Baseline (stock model)
 
-`scripts/baseline_stock.py` runs stock COCO-pretrained `yolo11s.pt` on the held-out test split and matches each ground-truth `auto_rickshaw` box to the highest-IoU COCO prediction (`IoU >= 0.5`). Results are written to `results/baseline_rickshaw_labels.csv` alongside 12 annotated images in `results/baseline_samples/`.
+`scripts/baseline_stock.py` runs stock COCO-pretrained `yolo11s.pt` on the held-out test split and matches each ground-truth `auto_rickshaw` box to the highest-IoU COCO prediction (`IoU >= 0.5`). Results are written to `results/baseline/baseline_rickshaw_labels.csv` alongside 12 annotated images in `results/baseline/baseline_samples/`.
 
-> **TODO:** Populate the breakdown below after running the Colab baseline cell:
->
-> - `motorcycle`: _TODO_%
-> - `car`: _TODO_%
-> - `truck`: _TODO_%
-> - `missed`: _TODO_%
+On the 276 `auto_rickshaw` boxes in the test split, the stock COCO-pretrained `yolo11s` missed 75.4% at IoU 0.5; the rest were labelled `bicycle` 10.5%, `person` 4.3%, `truck` 3.6%, `motorcycle` 3.3%, `car` 1.8%, `other` 1.2%.
 
 ## Results
 
-> **TODO:** Fill in metrics from `results/test_metrics.csv` / `results/test_metrics.json` after running Colab evaluation (`split="test"`).
+### v1 (test split, 201 images, `imgsz=640`)
+
+Results from `results/v1_imgsz640/`:
 
 | Class | Precision | Recall | mAP50 | mAP50-95 |
 |---|---|---|---|---|
-| `all` | TODO | TODO | TODO | TODO |
-| `auto_rickshaw` | TODO | TODO | TODO | TODO |
-| `non_auto_rickshaw` | TODO | TODO | TODO | TODO |
+| `all` | 0.742 | 0.671 | 0.714 | 0.399 |
+| `auto_rickshaw` | 0.823 | 0.721 | 0.791 | 0.437 |
+| `non_auto_rickshaw` | 0.660 | 0.622 | 0.637 | 0.361 |
+| v2 (imgsz 960): pending | — | — | — | — |
 
-Generated artifacts (`results/confusion_matrix.png`, PR curve, and sample predictions in `results/finetuned_samples/`) will be saved back to Google Drive at the end of the Colab run.
+Generated artifacts (`confusion_matrix.png`, PR curve, and sample predictions in `finetuned_samples/`) are saved under `results/<run_name>/` and copied back to Google Drive at the end of each Colab run.
 
 ## Failure cases
 
-After evaluation, the notebook identifies the 6 highest-error test images (missed ground-truth boxes and false positives), overlays green ground-truth boxes alongside model predictions, and saves them to `results/failures/` for qualitative error analysis.
+After evaluation, the notebook identifies the 6 highest-error test images (missed ground-truth boxes and false positives), overlays green ground-truth boxes alongside model predictions, and saves them to `results/<run_name>/failures/` for qualitative error analysis.
 
-> **TODO:** Summarize recurring failure modes (e.g., severe occlusion, motion blur, low-light glare, distant small rickshaws) after inspecting `results/failures/`.
+> **TODO:** Summarize recurring failure modes after inspecting `results/v2_imgsz960/failures/`.
+
+## What the model does not detect
+
+- CNG three-wheelers and other vehicles are not labelled in this dataset, so the model does not detect them.
+- v1 often merges or misses small, distant, or grouped rickshaws and sometimes draws loose boxes or confuses motorised and pedal rickshaws.
+- No night images were among the reviewed samples.
 
 ## How to reproduce on Colab
 
